@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, Check, Droplets, Leaf, Plus, Trash2, X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 
+// comentario de prueba
+
 function fechaLocalISO(fecha = new Date()) {
   const anio = fecha.getFullYear();
   const mes = String(fecha.getMonth() + 1).padStart(2, "0");
@@ -54,7 +56,7 @@ export default function MisPlantas() {
 
   // 1. Cargar fecha actual, usuario, catálogo de plantas y colección del usuario
   useEffect(() => {
-  
+
     async function cargarDatos() {
       const {
         data: { user },
