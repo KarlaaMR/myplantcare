@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import RegistrarSW from "../components/RegistrarSW";
+import EstadoConexion from "../components/EstadoConexion";
 
 export const metadata = {
   title: "MyPlantCare",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }) {
     <html lang="es">
       <body suppressHydrationWarning>
         <RegistrarSW />
+        <EstadoConexion />
         <Navbar />
         <main className="max-w-5xl mx-auto p-4">{children}</main>
       </body>

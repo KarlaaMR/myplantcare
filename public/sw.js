@@ -1,10 +1,11 @@
-const CACHE_NAME = 'myplantcare-v1';
+const CACHE_NAME = 'myplantcare-v2';
 const URLS_TO_CACHE = [
   '/',
   '/plantas',
   '/calendario',
   '/diagnostico',
   '/manifest.json',
+  '/offline.html',
 ];
 
 self.addEventListener('install', (event) => {
@@ -44,6 +45,12 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') {
+          return caches.match('/offline.html');
+        }
+      })
   );
 });
