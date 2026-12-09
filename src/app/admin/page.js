@@ -12,7 +12,7 @@ const MESES = [
 const SEMANAS = ["Semana 1", "Semana 2", "Semana 3", "Semana 4"];
 
 const OPCIONES_LUZ = ["bajo", "medio", "alto"];
-const OPCIONES_RIEGO = ["bajo", "moderado", "alto"];
+const OPCIONES_RIEGO = ["bajo", "medio", "alto"];
 
 const ESTADO_INICIAL = {
   nombre: "",
